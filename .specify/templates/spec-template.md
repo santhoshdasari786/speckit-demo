@@ -90,6 +90,19 @@
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
 
+### Constitution-Derived Requirements *(mandatory)*
+
+- **CDR-001 (Security)**: Feature MUST define input validation, data handling, and secret
+  management requirements appropriate to its risk profile.
+- **CDR-002 (Stack)**: Feature runtime implementation MUST be React + TypeScript only, with
+  strict typing preserved.
+- **CDR-003 (Unit Testing)**: Feature MUST define unit-testable behaviors and required unit
+  test coverage for happy path, error path, and critical edge cases.
+- **CDR-004 (Material UX)**: Feature MUST define Material-aligned interaction patterns,
+  including loading/error/empty states and accessibility expectations.
+- **CDR-005 (Quality Gates)**: Feature MUST define acceptance criteria for lint/typecheck/
+  tests and code-review readiness.
+
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
@@ -113,6 +126,24 @@
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+
+## Security & Privacy *(mandatory)*
+
+- **Threats Considered**: [List relevant abuse/misuse/security scenarios]
+- **Controls Required**: [Validation, authorization, data handling, secret management]
+- **Residual Risk**: [Accepted risk with rationale and approver, if any]
+
+## Testing Strategy *(mandatory)*
+
+- **Unit Test Scope**: [Modules/components with expected unit coverage]
+- **Failure Cases**: [Explicit error/edge cases that MUST be covered]
+- **Tooling**: [Chosen TypeScript/React unit testing tools]
+
+## UX & Accessibility *(mandatory)*
+
+- **Material Patterns**: [Navigation, components, and interaction patterns to follow]
+- **States**: [Loading, error, empty, and success states]
+- **Accessibility**: [Keyboard navigation, semantic roles, focus management, and labels]
 
 ## Assumptions
 

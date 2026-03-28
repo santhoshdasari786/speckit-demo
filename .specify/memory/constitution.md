@@ -1,50 +1,103 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: 0.0.0 -> 1.0.0
+- Modified principles:
+	- Placeholder Principle 1 -> I. Security Is Non-Negotiable
+	- Placeholder Principle 2 -> II. React + TypeScript Only
+	- Placeholder Principle 3 -> III. Unit Tests Are Mandatory
+	- Placeholder Principle 4 -> IV. Material User Experience Standard
+	- Placeholder Principle 5 -> V. Code Quality and Standards Compliance
+- Added sections:
+	- Technical Standards and Constraints
+	- Delivery Workflow and Quality Gates
+- Removed sections:
+	- None
+- Templates requiring updates:
+	- ✅ updated: .specify/templates/plan-template.md
+	- ✅ updated: .specify/templates/spec-template.md
+	- ✅ updated: .specify/templates/tasks-template.md
+	- ⚠ pending: .specify/templates/commands/*.md (directory not present in repository)
+- Follow-up TODOs:
+	- None
+-->
+
+# Rakki Sreenu Demo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Security Is Non-Negotiable
+All delivered code MUST implement secure-by-default behavior. Every feature MUST include
+threat-aware input validation, output encoding where relevant, and least-privilege access
+patterns. Secrets MUST NOT be hard-coded or committed. Dependencies MUST be reviewed for
+known vulnerabilities before merge. Security findings with High or Critical severity MUST
+be fixed before release.
+Rationale: Security defects create immediate business and user risk and are more expensive
+to remediate after deployment.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. React + TypeScript Only
+All application code MUST be implemented as a React application using TypeScript. New
+runtime code in JavaScript is prohibited. TypeScript strict mode MUST be enabled and
+maintained. Type bypasses (`any`, unchecked casts, and suppressions) MUST include a
+documented justification and a tracked cleanup task.
+Rationale: A single typed frontend stack improves maintainability, onboarding speed, and
+defect prevention.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Unit Tests Are Mandatory
+Every behavior change MUST include unit tests that validate happy path, error path, and
+critical edge cases. A change is not complete until related unit tests pass in CI. Merged
+changes MUST NOT reduce test coverage for touched modules unless explicitly approved with
+written risk acceptance.
+Rationale: Mandatory unit testing provides fast regression detection and safer iteration.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Material User Experience Standard
+User interfaces MUST follow Material design guidance for navigation, layout, states,
+feedback, and accessibility. Components MUST provide clear loading, error, and empty
+states. Keyboard interaction and semantic markup MUST be preserved for all interactive UI
+elements.
+Rationale: Consistent, accessible UX improves task completion, usability, and trust.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Code Quality and Standards Compliance
+Code MUST pass linting, formatting, type checks, and review gates before merge. Changes
+MUST be minimal, readable, and maintainable; unnecessary complexity is prohibited.
+Pull requests MUST include clear scope, test evidence, and risk notes. Architectural
+decisions MUST follow established project standards unless an exception is explicitly
+documented and approved.
+Rationale: Enforced standards reduce long-term maintenance cost and prevent quality drift.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical Standards and Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Runtime stack MUST be React + TypeScript only.
+- TypeScript configuration MUST keep strict type-checking enabled.
+- Unit test framework and lint/typecheck tooling MUST run in local and CI workflows.
+- Security checks (dependency audit and static analysis when available) MUST run before
+	release and SHOULD run on pull requests.
+- UI implementation MUST use Material-aligned components/patterns and meet accessibility
+	baseline expectations (keyboard access, focus visibility, semantic roles, and color
+	contrast compliance with adopted design tokens).
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Delivery Workflow and Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. Specification MUST define security impact, test strategy, and UX acceptance criteria.
+2. Implementation plans MUST include explicit constitution checks before and after design.
+3. Tasks MUST include unit-test work for each user story and required quality/security
+	 checks.
+4. Pull requests MUST include evidence of passing lint, typecheck, and unit tests.
+5. Releases MUST be blocked if unresolved High/Critical security issues remain.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution overrides conflicting local conventions and templates. Amendments MUST
+be proposed in writing, include rationale and migration impact, and be approved by project
+maintainers before adoption.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning policy:
+- MAJOR: incompatible governance changes or principle removals/redefinitions.
+- MINOR: new principle/section or materially expanded mandatory guidance.
+- PATCH: clarifications, wording improvements, and non-semantic refinements.
+
+Compliance review policy:
+- Every plan, spec, and task artifact MUST pass constitution alignment checks.
+- Every pull request review MUST verify compliance with all Core Principles.
+- Exceptions MUST be time-bound, explicitly documented, and approved by maintainers.
+
+**Version**: 1.0.0 | **Ratified**: 2026-03-28 | **Last Amended**: 2026-03-28

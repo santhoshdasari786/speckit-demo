@@ -8,7 +8,8 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Unit test tasks are MANDATORY for each user story and MUST be completed before
+implementation is considered done.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -20,10 +21,10 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
+- **React app (default)**: `src/`, `tests/unit/` at repository root
+- **Full-stack web app**: `backend/src/`, `frontend/src/`, and frontend unit tests
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- Paths shown below assume React app structure - adjust based on plan.md structure
 
 <!-- 
   ============================================================================
@@ -46,11 +47,12 @@ description: "Task list template for feature implementation"
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Project initialization and constitution-aligned baseline
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create React + TypeScript project structure per implementation plan
+- [ ] T002 Enable strict TypeScript settings and baseline project scripts
+- [ ] T003 [P] Configure linting, formatting, and typecheck tooling
+- [ ] T004 [P] Configure unit test tooling for React + TypeScript
 
 ---
 
@@ -62,12 +64,11 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T005 Establish security baseline (input validation, secret management, dependency audit)
+- [ ] T006 [P] Define shared error handling and user-safe error messaging patterns
+- [ ] T007 [P] Create shared typed models/interfaces used across stories
+- [ ] T008 Define Material UX foundation (theme, component usage, accessibility baselines)
+- [ ] T009 Configure CI checks for lint, typecheck, and unit tests
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -79,21 +80,21 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (MANDATORY) ⚠️
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Unit test for [component/logic] in tests/unit/[feature1].test.ts
+- [ ] T011 [P] [US1] Unit test for [error/edge case] in tests/unit/[feature1]-edge.test.ts
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Create typed domain models/interfaces in src/features/[feature]/types.ts
+- [ ] T013 [US1] Implement [Service] in src/services/[service].ts (depends on T012)
+- [ ] T014 [US1] Implement [component/feature] in src/features/[feature]/[file].tsx
+- [ ] T015 [US1] Add input validation, safe error handling, and security controls
+- [ ] T016 [US1] Implement Material-aligned UI states and accessibility behaviors
+- [ ] T017 [US1] Verify lint, typecheck, and unit tests pass for user story 1
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -105,17 +106,17 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (MANDATORY) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Unit test for [component/logic] in tests/unit/[feature2].test.ts
+- [ ] T019 [P] [US2] Unit test for [error/edge case] in tests/unit/[feature2]-edge.test.ts
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Create typed models/interfaces in src/features/[feature]/types.ts
+- [ ] T021 [US2] Implement [Service] in src/services/[service].ts
+- [ ] T022 [US2] Implement [component/feature] in src/features/[feature]/[file].tsx
+- [ ] T023 [US2] Integrate with User Story 1 components while preserving test isolation
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -127,16 +128,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (MANDATORY) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Unit test for [component/logic] in tests/unit/[feature3].test.ts
+- [ ] T025 [P] [US3] Unit test for [error/edge case] in tests/unit/[feature3]-edge.test.ts
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Create typed models/interfaces in src/features/[feature]/types.ts
+- [ ] T027 [US3] Implement [Service] in src/services/[service].ts
+- [ ] T028 [US3] Implement [component/feature] in src/features/[feature]/[file].tsx
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -153,8 +154,8 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX [P] Additional unit tests to protect regression-sensitive paths in tests/unit/
+- [ ] TXXX Security hardening and dependency audit review
 - [ ] TXXX Run quickstart.md validation
 
 ---
@@ -178,7 +179,7 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
+- Unit tests MUST be written and FAIL before implementation
 - Models before services
 - Services before endpoints
 - Core implementation before integration
@@ -198,13 +199,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Launch all tests for User Story 1 together:
+Task: "Unit test for [component/logic] in tests/unit/[feature1].test.ts"
+Task: "Unit test for [error/edge case] in tests/unit/[feature1]-edge.test.ts"
 
 # Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+Task: "Create typed interfaces in src/features/[feature]/types.ts"
+Task: "Implement component in src/features/[feature]/[file].tsx"
 ```
 
 ---

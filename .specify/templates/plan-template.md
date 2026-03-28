@@ -17,12 +17,12 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
+**Language/Version**: [TypeScript (strict mode) or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [React + Material-aligned UI dependencies or NEEDS CLARIFICATION]  
 **Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
+**Testing**: [Unit testing framework for TypeScript/React (mandatory) or NEEDS CLARIFICATION]  
+**Target Platform**: [Web browser(s) supported by React app or NEEDS CLARIFICATION]
+**Project Type**: [React web application or NEEDS CLARIFICATION]  
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
 **Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
@@ -31,7 +31,12 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Security controls defined: input validation, secret handling, dependency-risk checks,
+      and mitigation for identified threats.
+- [ ] Stack compliance confirmed: React + TypeScript only, with TypeScript strict mode.
+- [ ] Testing plan includes mandatory unit tests for all changed behaviors.
+- [ ] UX plan maps to Material design patterns and accessibility expectations.
+- [ ] Quality gates defined: lint, formatting, typecheck, unit tests, and code review criteria.
 
 ## Project Structure
 
@@ -56,19 +61,18 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# [REMOVE IF UNUSED] Option 1: React web app (DEFAULT)
 src/
-├── models/
+├── components/
+├── features/
+├── hooks/
 ├── services/
-├── cli/
-└── lib/
+└── utils/
 
 tests/
-├── contract/
-├── integration/
 └── unit/
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+# [REMOVE IF UNUSED] Option 2: Full-stack with React frontend (when "frontend" + "backend" detected)
 backend/
 ├── src/
 │   ├── models/
