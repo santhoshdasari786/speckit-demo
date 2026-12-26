@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: speckit-demo
+  description: "Blog application that publishes Markdown posts, built as a Spec Kit demo."
+  annotations:
+    github.com/project-slug: santhoshdasari786/speckit-demo
+  tags:
+    - typescript
+    - blog
+    - markdown
+spec:
+  type: website
+  owner: user:default/santhoshdasari786
+  lifecycle: experimental
