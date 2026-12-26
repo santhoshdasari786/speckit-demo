@@ -3,6 +3,8 @@
  * All endpoints require valid bearer token via localStorage
  */
 
+import { API_ENDPOINTS } from './config.js';
+
 export interface UpdatePostStateRequest {
   state: 'draft' | 'unpublished' | 'published';
   reason?: string;
@@ -76,7 +78,7 @@ export async function updatePostState(
     throw new Error('Manager authentication required. Please log in.');
   }
 
-  const response = await fetch(`/api/posts/${encodeURIComponent(slug)}/state`, {
+  const response = await fetch(`${API_ENDPOINTS.POSTS}/${encodeURIComponent(slug)}/state`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',
@@ -103,7 +105,7 @@ export async function triggerSync(): Promise<SyncResponse> {
     throw new Error('Manager authentication required. Please log in.');
   }
 
-  const response = await fetch('/api/sync', {
+  const response = await fetch(API_ENDPOINTS.SYNC, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,
@@ -125,7 +127,7 @@ export async function getManagerPosts(
     throw new Error('Manager authentication required. Please log in.');
   }
 
-  const url = new URL('/api/posts', window.location.origin);
+  const url = new URL(API_ENDPOINTS.POSTS);
   url.searchParams.set('showAll', 'true');
   if (state) {
     url.searchParams.set('state', state);

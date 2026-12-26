@@ -1,4 +1,5 @@
 import type { PostDetail, PostSummary } from '../features/posts/types';
+import { API_ENDPOINTS } from './config.js';
 
 type ListPostsResponse = {
   items: PostSummary[];
@@ -14,7 +15,7 @@ const parseResponse = async <T>(response: Response): Promise<T> => {
 };
 
 export const listPosts = async (): Promise<ListPostsResponse> => {
-  const response = await fetch('/api/posts', {
+  const response = await fetch(API_ENDPOINTS.POSTS, {
     method: 'GET',
     headers: {
       Accept: 'application/json',
@@ -25,7 +26,7 @@ export const listPosts = async (): Promise<ListPostsResponse> => {
 };
 
 export const getPostBySlug = async (slug: string): Promise<PostDetail> => {
-  const response = await fetch(`/api/posts/${encodeURIComponent(slug)}`, {
+  const response = await fetch(`${API_ENDPOINTS.POSTS}/${encodeURIComponent(slug)}`, {
     method: 'GET',
     headers: {
       Accept: 'application/json',
